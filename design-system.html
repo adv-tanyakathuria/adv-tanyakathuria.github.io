@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System — Tanya Kathuria · “The Annotated Brief”</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <style>
+    .ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--grid-gap); }
+    .ds-swatch { border: var(--hair) solid var(--rule); background: var(--c-paper); }
+    .ds-swatch__chip { height: 7.5rem; display: flex; align-items: flex-end; padding: var(--s-3); font-family: var(--font-serif); font-size: 2rem; font-weight: 340; }
+    .ds-swatch__meta { padding: var(--s-3); font-size: var(--fs-small); line-height: 1.5; }
+    .ds-swatch__meta b { display: block; font-weight: 600; }
+    .ds-swatch__meta code { color: var(--text-mute); font-size: .8125rem; }
+    .ds-scale { border-top: var(--hair) solid var(--rule-strong); }
+    .ds-scale__row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--grid-gap); align-items: baseline; padding-block: var(--s-4); border-bottom: var(--hair) solid var(--rule); overflow: hidden; }
+    .ds-scale__row > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ds-space { display: grid; gap: var(--s-3); }
+    .ds-space div { display: grid; grid-template-columns: 9rem 1fr; align-items: center; gap: var(--grid-gap); font-size: var(--fs-small); }
+    .ds-space i { display: block; height: 10px; background: var(--c-bronze); opacity: .75; }
+    .ds-block + .ds-block { margin-top: var(--s-9); }
+    .ds-h { margin-bottom: var(--s-6); }
+    .ds-specimen { border: var(--hair) solid var(--rule); padding: clamp(1.25rem, 1rem + 2vw, 2.5rem); background: var(--c-paper); }
+    .ds-specimen--dark { background: var(--c-midnight); }
+    .ds-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
+    .ds-principles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: var(--hair) solid var(--rule-strong); }
+    .ds-principles li { padding: var(--s-5) var(--s-5) var(--s-5) 0; border-bottom: var(--hair) solid var(--rule); }
+    .ds-principles li + li { padding-left: var(--s-5); border-left: var(--hair) solid var(--rule); }
+    .ds-principles h3 { font-size: var(--fs-h4); margin-bottom: var(--s-3); }
+    .ds-principles p { font-size: var(--fs-small); color: var(--text-soft); }
+    .ds-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+    .ds-table th, .ds-table td { text-align: left; padding: var(--s-3) var(--s-3) var(--s-3) 0; border-bottom: var(--hair) solid var(--rule); vertical-align: top; }
+    .ds-table th { font-size: var(--fs-micro); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-mute); font-weight: 600; }
+    @media (max-width: 860px) { .ds-two, .ds-principles { grid-template-columns: 1fr; } .ds-principles li + li { padding-left: 0; border-left: 0; } .ds-scale__row { grid-template-columns: 1fr; } }
+  </style>
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="tk" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><rect x="3.5" y="3.5" width="41" height="41" stroke-width=".9" opacity=".6"/><path d="M10 14h22M10 14v2.5M32 14v2.5M18 14v20M15 34h6M28 12v22M25.5 12h5M25.5 34h5M28 25.5L37.5 14M31.2 21.8L38.5 34M35 14h5M36 34h5"/></g></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header is-scrolled">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top"><svg class="monogram" aria-hidden="true"><use href="#tk"/></svg><span class="brand__name">The Annotated Brief<small>Design System · v1.0</small></span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span></button>
+      <nav class="nav" id="site-nav" aria-label="Design system">
+        <ul class="nav__list" role="list">
+          <li><a class="nav__link" href="#principles"><span>§&thinsp;1</span>Principles</a></li>
+          <li><a class="nav__link" href="#colour"><span>§&thinsp;2</span>Colour</a></li>
+          <li><a class="nav__link" href="#type"><span>§&thinsp;3</span>Type</a></li>
+          <li><a class="nav__link" href="#space"><span>§&thinsp;4</span>Space</a></li>
+          <li><a class="nav__link" href="#components"><span>§&thinsp;5</span>Components</a></li>
+          <li><a class="nav__link" href="index.html">Portfolio ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band band--dark hero" id="top" style="min-height: 78svh">
+      <div class="hero__grid" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div>
+      <div class="container">
+        <p class="docket"><span class="docket__mark">Identity</span><span class="docket__sep" aria-hidden="true"></span><span>Tanya Kathuria · Advocate</span></p>
+        <h1 class="hero__name"><span class="line"><span>The Annotated</span></span><span class="line line--indent"><span style="--i:1">Brief<span class="stop">.</span></span></span></h1>
+        <p class="hero__designation">An identity drawn from the grammar of legal texts</p>
+      </div>
+      <div class="container">
+        <dl class="hero__meta">
+          <div><dt class="label">Display</dt><dd>Fraunces, variable</dd></div>
+          <div><dt class="label">Text</dt><dd>Inter 400 / 500 / 600</dd></div>
+          <div><dt class="label">Grid</dt><dd>12 columns · 1280 max</dd></div>
+          <div><dt class="label">Breakpoints</dt><dd class="num">390 · 768 · 1024 · 1440</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- § 1 Principles -->
+    <section class="band band--grain" id="principles">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-head__mark" aria-hidden="true">§1</span>
+          <p class="section-head__label label"><b>§ 1</b> Principles</p>
+          <h2 class="section-head__title">Typeset like a <em>judgment</em>, composed like an editorial</h2>
+        </header>
+        <ul class="ds-principles" role="list">
+          <li><h3>Particulars, not promotion</h3><p>Content is factual and sourced. No superlatives, statistics on the public page, testimonials or calls to action. Ethics shape the design.</p></li>
+          <li><h3>The grammar of law</h3><p>Section marks (§), marginalia, Roman-numeral indices, citation-style bibliographies and double-ruled plates replace stock legal imagery.</p></li>
+          <li><h3>Quiet confidence</h3><p>Square corners, hairline rules, flat colour and generous whitespace. Motion is limited to reveals and hairlines drawing in, and turns off when reduced motion is requested.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- § 2 Colour -->
+    <section class="band band--paper" id="colour">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-head__mark" aria-hidden="true">§2</span>
+          <p class="section-head__label label"><b>§ 2</b> Colour</p>
+          <h2 class="section-head__title">Midnight, ivory &amp; <em>bronze</em></h2>
+        </header>
+        <div class="ds-swatches">
+          <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#0E1626;color:#F4EFE6">Aa</div><p class="ds-swatch__meta"><b>Midnight</b><code>--c-midnight · #0E1626</code><br>Dark bands, text on light</p></div>
+          <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#141E31;color:#A8844F">Aa</div><p class="ds-swatch__meta"><b>Midnight raised</b><code>--c-midnight-2 · #141E31</code><br>Plates on dark</p></div>
+          <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#F4EFE6;color:#0E1626;border-bottom:1px solid rgba(14,22,38,.1)">Aa</div><p class="ds-swatch__meta"><b>Ivory</b><code>--c-ivory · #F4EFE6</code><br>Light bands</p></div>
+          <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#FAF7F1;color:#0E1626;border-bottom:1px solid rgba(14,22,38,.1)">Aa</div><p class="ds-swatch__meta"><b>Paper</b><code>--c-paper · #FAF7F1</code><br>Alternate light band</p></div>
+          <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#A8844F;color:#0E1626">Aa</div><p class="ds-swatch__meta"><b>Bronze</b><code>--c-bronze · #A8844F</code><br>Accent on dark · 5.2:1</p></div>
+          <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#6F5329;color:#F4EFE6">Aa</div><p class="ds-swatch__meta"><b>Bronze ink</b><code>--c-bronze-ink · #6F5329</code><br>Accent text on ivory · 6.2:1</p></div>
+          <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#5B1F2A;color:#F6E9EB">Aa</div><p class="ds-swatch__meta"><b>Burgundy</b><code>--c-burgundy · #5B1F2A</code><br>Single accents, distinctions</p></div>
+          <div class="ds-swatch"><div class="ds-swatch__chip" style="background:#3A4357;color:#F4EFE6">Aa</div><p class="ds-swatch__meta"><b>Ink soft</b><code>--c-ink-soft · #3A4357</code><br>Body copy on light · 8.6:1</p></div>
+        </div>
+
+        <table class="ds-table" style="margin-top: var(--s-7)">
+          <caption class="visually-hidden">Contrast pairs</caption>
+          <thead><tr><th>Pair</th><th>Ratio</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td>Ivory on midnight</td><td class="num">15.8 : 1</td><td>All text on dark</td></tr>
+            <tr><td>Ink soft on ivory</td><td class="num">8.6 : 1</td><td>Body copy</td></tr>
+            <tr><td>Bronze ink on ivory</td><td class="num">6.2 : 1</td><td>Accent text, labels, links</td></tr>
+            <tr><td>Bronze on midnight</td><td class="num">5.2 : 1</td><td>Accent text on dark</td></tr>
+            <tr><td>Bronze on ivory</td><td class="num">3.0 : 1</td><td>Decorative strokes and display outlines only</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- § 3 Type -->
+    <section class="band band--grain" id="type">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-head__mark" aria-hidden="true">§3</span>
+          <p class="section-head__label label"><b>§ 3</b> Typography</p>
+          <h2 class="section-head__title">A serif that <em>argues</em>, a sans that informs</h2>
+        </header>
+        <div class="ds-two" style="margin-bottom: var(--s-8)">
+          <div class="ds-specimen"><p class="label" style="margin-bottom:var(--s-4)">Display · Fraunces</p><p class="serif" style="font-size:clamp(3rem,2rem+4vw,6rem);line-height:1;font-weight:320">Aa <em>Aa</em></p><p style="margin-top:var(--s-4);font-size:var(--fs-small);color:var(--text-mute)">Weights 300–420 · optical size auto · italic for emphasis and § marks</p></div>
+          <div class="ds-specimen"><p class="label" style="margin-bottom:var(--s-4)">Text · Inter</p><p style="font-size:clamp(3rem,2rem+4vw,6rem);line-height:1;font-weight:500;letter-spacing:-.03em">Aa</p><p style="margin-top:var(--s-4);font-size:var(--fs-small);color:var(--text-mute)">400 body · 500 UI · 600 labels (uppercase, +0.16em)</p></div>
+        </div>
+        <div class="ds-scale">
+          <div class="ds-scale__row"><span class="label">H1 · 52–136</span><span class="serif" style="font-size:var(--fs-h1);line-height:1;font-weight:340">Kathuria</span></div>
+          <div class="ds-scale__row"><span class="label">H2 · 32–56</span><span class="serif" style="font-size:var(--fs-h2)">Areas of <em>practice</em></span></div>
+          <div class="ds-scale__row"><span class="label">H3 · 24–36</span><span class="serif" style="font-size:var(--fs-h3)">Corporate &amp; Commercial Law</span></div>
+          <div class="ds-scale__row"><span class="label">H4 · 20–26</span><span class="serif" style="font-size:var(--fs-h4);font-weight:420">Master of Laws (LL.M.)</span></div>
+          <div class="ds-scale__row"><span class="label">Lead · 19–24</span><span class="lead">Grounded in research across competition law.</span></div>
+          <div class="ds-scale__row"><span class="label">Body · 16–18</span><span>Legal advisory and dispute-resolution support across commercial disputes.</span></div>
+          <div class="ds-scale__row"><span class="label">Small · 14–15</span><span style="font-size:var(--fs-small)">School of Law, Christ (Deemed to be University), Bengaluru</span></div>
+          <div class="ds-scale__row"><span class="label">Label · 11–12</span><span class="label">State Bar Council</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 4 Space -->
+    <section class="band band--paper" id="space">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-head__mark" aria-hidden="true">§4</span>
+          <p class="section-head__label label"><b>§ 4</b> Space &amp; grid</p>
+          <h2 class="section-head__title">An 8-point rhythm on a <em>12-column</em> grid</h2>
+        </header>
+        <div class="annotated">
+          <aside class="annotated__margin">
+            <p class="marginalia"><span class="label">Annotated layout</span>Columns 1–3 hold marginalia; 4–12 hold the body. Below 860px, the margin notes move under the body.</p>
+            <p class="marginalia"><span class="label">Gutter</span>20 → 48px fluid. Section padding 72 → 160px fluid.</p>
+          </aside>
+          <div class="annotated__body ds-space">
+            <div><span class="label">s-1 · 4</span><i style="width:4px"></i></div>
+            <div><span class="label">s-2 · 8</span><i style="width:8px"></i></div>
+            <div><span class="label">s-3 · 12</span><i style="width:12px"></i></div>
+            <div><span class="label">s-4 · 16</span><i style="width:16px"></i></div>
+            <div><span class="label">s-5 · 24</span><i style="width:24px"></i></div>
+            <div><span class="label">s-6 · 32</span><i style="width:32px"></i></div>
+            <div><span class="label">s-7 · 48</span><i style="width:48px"></i></div>
+            <div><span class="label">s-8 · 64</span><i style="width:64px"></i></div>
+            <div><span class="label">s-9 · 96</span><i style="width:96px"></i></div>
+            <div><span class="label">section · 72–160</span><i style="width:min(160px,100%)"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 5 Components -->
+    <section class="band band--grain" id="components">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-head__mark" aria-hidden="true">§5</span>
+          <p class="section-head__label label"><b>§ 5</b> Components</p>
+          <h2 class="section-head__title">The <em>library</em></h2>
+        </header>
+
+        <div class="ds-block">
+          <p class="label label--accent ds-h">Section head · <code>.section-head</code></p>
+          <div class="ds-specimen" style="overflow:hidden;position:relative">
+            <header class="section-head" style="margin-bottom:0">
+              <span class="section-head__mark" aria-hidden="true" style="right:-.06em">§7</span>
+              <p class="section-head__label label"><b>§ 7</b> Section label</p>
+              <h2 class="section-head__title">Heading with an <em>accent</em></h2>
+            </header>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <p class="label label--accent ds-h">Statute index · <code>.statute-index</code></p>
+          <ol class="statute-index" role="list">
+            <li class="statute"><h3 class="statute__title">Competition Law</h3><p class="statute__desc">Descriptor in neutral, factual terms.<span class="statute__acts">Competition Act, 2002</span></p></li>
+            <li class="statute"><h3 class="statute__title">Arbitration &amp; Conciliation</h3><p class="statute__desc">Hover moves the title 4px and fills the leader dots with bronze.</p></li>
+          </ol>
+        </div>
+
+        <div class="ds-block">
+          <p class="label label--accent ds-h">Credential plate · <code>.plate</code></p>
+          <div class="band--dark" style="background:var(--c-midnight);padding:var(--s-6)">
+            <article class="plate">
+              <div class="plate__head"><h3 class="plate__title">Plate title<small>Issuing body</small></h3><svg class="plate__seal" aria-hidden="true"><use href="#tk"/></svg></div>
+              <dl class="plate__grid">
+                <div class="plate__row"><dt class="label">Field</dt><dd>Serif value</dd></div>
+                <div class="plate__row"><dt class="label">Number</dt><dd class="mono num">AB/00000/0000</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <p class="label label--accent ds-h">Ledger · <code>.ledger</code> &amp; bibliography · <code>.biblio</code></p>
+          <div class="ds-two">
+            <div class="ledger-wrap">
+              <span class="ledger__ink" aria-hidden="true"></span>
+              <ol class="ledger" role="list">
+                <li class="ledger__item ledger__item--key"><div class="ledger__when"><span class="ledger__year">2026</span><span class="ledger__month label">Key</span></div><div class="ledger__body"><h3 class="ledger__role">Filled marker</h3><p class="ledger__org">Degrees, enrolment, practice</p></div></li>
+                <li class="ledger__item"><div class="ledger__when"><span class="ledger__year">2025</span><span class="ledger__month label">Entry</span></div><div class="ledger__body"><h3 class="ledger__role">Outlined marker</h3><p class="ledger__org">Internships</p></div></li>
+              </ol>
+            </div>
+            <ol class="biblio" role="list">
+              <li class="biblio__item"><div><p class="biblio__title">Italic title in citation form</p><p class="biblio__meta">Venue · <span class="biblio__id">ISSN 0000-0000</span></p></div><span class="biblio__type">Type</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <p class="label label--accent ds-h">Controls &amp; states</p>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:center">
+            <button class="btn" type="button">Primary</button>
+            <button class="btn btn--ghost" type="button">Ghost</button>
+            <a class="link" href="#components">Text link</a>
+            <span class="distinction">Distinction</span>
+            <span class="flag" title="Example">Verification flag</span>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <p class="label label--accent ds-h">Webflow handover</p>
+          <table class="ds-table">
+            <thead><tr><th>Token / class</th><th>Webflow equivalent</th></tr></thead>
+            <tbody>
+              <tr><td><code>tokens.css</code> custom properties</td><td>Webflow Variables (Colour, Size, Font collections)</td></tr>
+              <tr><td><code>.band</code>, <code>.band--dark</code></td><td>Section component with a “Theme” variant</td></tr>
+              <tr><td><code>.section-head</code></td><td>Component with props: number, label, title</td></tr>
+              <tr><td><code>.statute</code>, <code>.ledger__item</code>, <code>.biblio__item</code></td><td>CMS Collection lists (Practice, Journey, Publications)</td></tr>
+              <tr><td><code>.gate</code></td><td>Custom-code embed with sessionStorage acknowledgement</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer band--dark">
+    <div class="container site-footer__bottom" style="padding-top:0">
+      <span>The Annotated Brief · Design System v1.0</span>
+      <span><a href="index.html">Portfolio</a> · <a href="archive/public-profile-rule36.html">Archived Rule 36 profile</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

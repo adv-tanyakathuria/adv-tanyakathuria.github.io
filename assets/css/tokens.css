@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Tanya Kathuria — Design Tokens
+   "The Annotated Brief" identity
+   Contrast (WCAG 2.x):
+     ink-ivory  on midnight  ≈ 15.8 : 1  AAA
+     bronze     on midnight  ≈  5.2 : 1  AA (text ok)
+     ivory-70   on midnight  ≈  8.9 : 1  AAA
+     midnight   on ivory     ≈ 15.8 : 1  AAA
+     ink-soft   on ivory     ≈  8.6 : 1  AAA
+     bronze-ink on ivory     ≈  6.2 : 1  AA (text ok)
+     bronze     on ivory     ≈  3.0 : 1  decorative / large display only
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: core ---- */
+  --c-midnight: #0E1626;
+  --c-midnight-2: #141E31;      /* raised surface on dark */
+  --c-midnight-3: #1C2740;      /* hairlines on dark */
+  --c-ivory: #F4EFE6;
+  --c-ivory-2: #EBE4D7;         /* recessed surface on light */
+  --c-paper: #FAF7F1;           /* lightest surface */
+  --c-bronze: #A8844F;          /* accent, on dark / decorative */
+  --c-bronze-ink: #6F5329;      /* accent text on light */
+  --c-bronze-soft: #CDB48A;     /* hover on dark */
+  --c-burgundy: #5B1F2A;        /* single restrained accents */
+  --c-ink: #0E1626;
+  --c-ink-soft: #3A4357;
+  --c-ink-mute: #5D6475;        /* 5.2:1 on ivory */
+
+  /* ---- Colour: semantic ---- */
+  --surface: var(--c-ivory);
+  --surface-alt: var(--c-paper);
+  --text: var(--c-ink);
+  --text-soft: var(--c-ink-soft);
+  --text-mute: var(--c-ink-mute);
+  --accent: var(--c-bronze-ink);
+  --rule: rgba(14, 22, 38, .16);
+  --rule-strong: rgba(14, 22, 38, .42);
+  --flag: #8A2B1E;
+
+  /* ---- Typography ---- */
+  --font-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  /* Fluid type scale — 390px → 1440px, ratio ≈ 1.25 → 1.333 */
+  --fs-micro: clamp(.6875rem, .66rem + .1vw, .75rem);     /* 11–12 labels (uppercase only) */
+  --fs-small: clamp(.875rem, .85rem + .1vw, .9375rem);    /* 14–15 */
+  --fs-body: clamp(1rem, .96rem + .18vw, 1.125rem);       /* 16–18 */
+  --fs-lead: clamp(1.1875rem, 1.08rem + .45vw, 1.5rem);   /* 19–24 */
+  --fs-h4: clamp(1.25rem, 1.12rem + .55vw, 1.625rem);     /* 20–26 */
+  --fs-h3: clamp(1.5rem, 1.28rem + .9vw, 2.25rem);        /* 24–36 */
+  --fs-h2: clamp(2rem, 1.55rem + 1.9vw, 3.5rem);          /* 32–56 */
+  --fs-h1: clamp(3.25rem, 1.9rem + 5.6vw, 8.5rem);        /* 52–136 */
+  --fs-mega: clamp(5rem, 2.2rem + 11.5vw, 15rem);         /* outline numerals */
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.18;
+  --lh-body: 1.65;
+  --tracking-tight: -0.025em;
+  --tracking-label: 0.16em;
+
+  /* ---- Spacing (8pt base, fluid sections) ---- */
+  --s-1: .25rem;
+  --s-2: .5rem;
+  --s-3: .75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-section: clamp(4.5rem, 2.8rem + 7vw, 10rem);
+
+  /* ---- Layout ---- */
+  --container: 80rem;           /* 1280 */
+  --gutter: clamp(1.25rem, .7rem + 2.4vw, 3rem);
+  --grid-gap: clamp(1rem, .6rem + 1.6vw, 2rem);
+  --measure: 38rem;             /* ~66ch reading width */
+
+  /* ---- Lines & radius ---- */
+  --hair: 1px;
+  --radius: 0;                  /* deliberate: square, engraved, editorial */
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(.2, .7, .1, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 180ms;
+  --t-med: 420ms;
+  --t-slow: 900ms;
+}
+
+/* Dark band scope — flip semantics, keep component code identical */
+.band--dark {
+  --surface: var(--c-midnight);
+  --surface-alt: var(--c-midnight-2);
+  --text: var(--c-ivory);
+  --text-soft: rgba(244, 239, 230, .82);
+  --text-mute: rgba(244, 239, 230, .66);
+  --accent: var(--c-bronze);
+  --rule: rgba(244, 239, 230, .14);
+  --rule-strong: rgba(244, 239, 230, .34);
+  --flag: #E8A797;
+}
